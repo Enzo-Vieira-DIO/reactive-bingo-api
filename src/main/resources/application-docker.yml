@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: reactive-bingo-api
+
+  data:
+    mongodb:
+      uri: mongodb://mongodb:27017/reactive_bingo
+      auto-index-creation: true
+
+  mail:
+    host: mailcatcher
+    port: 1025
+    username: ""
+    password: ""
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+  main:
+    allow-circular-references: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.dio.bingo: DEBUG
+    org.springframework.web.reactive: DEBUG
+    org.springframework.data.mongodb: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+app:
+  frontend:
+    url: http://localhost:3000
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
